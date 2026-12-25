@@ -264,7 +264,7 @@ html{font-size:16px;scroll-behavior:auto}
 .tool-page .mode-toggle button.active,.tool-page .group-option.active{background:#e8f7f3}
 .dark .tool-page .mode-toggle button.active,.dark .tool-page .group-option.active{background:#143932}
 .tool-page .assump-toggle{letter-spacing:0;font:600 14px Inter,sans-serif;text-transform:none;color:var(--accent)}
-.tool-page .stat-box:has(#resPayback){background:#092330;color:var(--mint)}
+.tool-page .stat-box:has(#resPayback){background:#092330;color:var(--mint);--green:var(--mint);--yellow:#ffc773;--red:#ff9292}
 .tool-page .stat-box:has(#resPayback) .stat-label,.tool-page .stat-box:has(#resPayback) .stat-sub{color:#e2edf2}
 .tool-page .stat-box #resPayback{color:var(--mint)}
 .tool-page :is(.status-banner,.bake-table-wrap,.accordion,.result-group){border-radius:11px}
