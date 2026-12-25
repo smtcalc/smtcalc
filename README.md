@@ -64,9 +64,10 @@ Engineering for Electronics Assembly and has maintained IPC-A-610 and J-STD-001 
 
 - Static site hosted on GitHub Pages. No frameworks, no build tools, no backend.
 - Each tool lives in its own subdirectory with its own index.html.
-- Shared styles in /style.css. No external CSS dependencies beyond Google Fonts (loaded via @import).
-- All calculations run client-side in plain JavaScript.
-- HTML and JS are 7-bit ASCII-clean throughout.
+- Shared component styles in style.css and assets/site.css. The home page also uses assets/library.css.
+- Navigation, bookmarks and theme preferences use assets/site.js. Library search uses assets/library.js.
+- Calculator logic and reports run in each tool’s index.html. The two Excel workbooks are served as static downloads.
+- Open index.html directly or serve this folder as a static site. UTF-8. Fonts and icons are packaged locally, see assets/LICENSES.txt.
 
 ---
 

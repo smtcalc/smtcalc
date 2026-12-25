@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Solder Paste Volume Calculator - SMTCalc</title>
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://smtcalc.com/paste-volume-calculator/">
   <meta property="og:title" content="Solder Paste Volume Calculator - SMTCalc">
   <meta property="og:description" content="Calculate solder paste deposit volume, aperture volume, and estimated solder joint volume after reflow. Based on IPC-7525A area ratio and lead-free aperture guidelines.">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="../style.css">
   <style>
     /* Tool layout -- flat tiled panels matching Stencil Architect */
     .tool-main {
@@ -442,18 +442,77 @@
       .inline-guide, .print-bar { display: none !important; }
     }
   </style>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
 </head>
-<body>
+<body class="tool-page" id="top" data-page="paste-volume-calculator">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bookmark" viewBox="0 0 24 24">
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</symbol><symbol id="i-moon" viewBox="0 0 24 24">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol><symbol id="i-sun" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol><symbol id="i-arrow-right" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</symbol><symbol id="i-arrow-left" viewBox="0 0 24 24">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</symbol><symbol id="i-printer" viewBox="0 0 24 24">
+  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" />
+</symbol><symbol id="i-chevron-right" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</symbol><symbol id="i-menu" viewBox="0 0 24 24">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</symbol><symbol id="i-activity" viewBox="0 0 24 24">
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</symbol><symbol id="i-arrow-up" viewBox="0 0 24 24">
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</symbol></svg>
 
-<header>
-  <a href="/" class="logo">SMT<span>Calc</span></a>
-  <div class="tool-badge">Paste Volume Calculator</div>
-</header>
+<header id="site-header"><div class="wrap bar">
+<a class="brand" href="../" aria-label="SMTCalc home"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+<rect x="7" y="7" width="26" height="26" rx="5"/><path d="M13 3v4m7-4v4m7-4v4M13 33v4m7-4v4m7-4v4M3 13h4m-4 7h4m-4 7h4m26-14h4m-4 7h4m-4 7h4M25.5 14h-9.2a3 3 0 0 0 0 6h7.4a3 3 0 1 1 0 6h-9.2" stroke-width="2.8"/></svg>SMT<b>Calc</b></a>
+<nav><a id="libraryLink" href="../#library">Tool library</a><a href="../philosophy/">Philosophy</a></nav>
+<div class="actions"><a id="savedLink" href="../#saved"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg> Saved <span id="saveCount"></span></a><span class="divider"></span><button id="theme" aria-label="Switch to dark mode"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button><button id="menu" aria-label="Toggle menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+</div></header>
 
 <div class="tool-hero">
   <div class="tool-hero-inner">
-    <div class="hero-eyebrow">Stencil / Paste Process</div>
-    <h1>Solder Paste Volume Calculator</h1>
+    <div class="site-path"><a href="../#library"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Tool library</a><span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg> Stencil / Paste Process</span></div>
+<div class="site-title"><h1>Solder Paste Volume Calculator</h1><button id="keep" class="save" aria-label="Save tool"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></button></div>
     <p>Calculate aperture volume, paste deposit volume after transfer efficiency, and estimated solder volume after reflow. Includes IPC-7525A area ratio verdict and lead-free aperture reduction guidance.</p>
   </div>
 </div>
@@ -548,23 +607,8 @@ Circular: AR = D / (4 x T)</div>
 <div class="tool-main">
 
   <!-- LEFT COLUMN: INPUTS -->
-
-  <div class="panel">
-    <div class="panel-label">Stencil</div>
-    <div class="field">
-      <label for="thickness">Foil Thickness</label>
-      <div class="input-wrap">
-        <input type="number" id="thickness" min="0.05" max="0.50" step="0.01" placeholder="0.12" oninput="calculate()">
-        <span class="input-unit">mm</span>
-      </div>
-      <div class="field-note">Typical range: 0.10-0.20 mm. Verify against your stencil order confirmation.</div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-label">Aperture Shape &amp; Dimensions</div>
-
-    <div class="shape-toggle">
+<div class="panel paste-input"><div class="panel-label"><svg class="icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg> Parameters <button type="button" id="paste-reset"><svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Reset</button></div>
+<div class="shape-toggle">
       <button id="btn-rect" class="active" onclick="setShape('rect')">Rectangular / Square</button>
       <button id="btn-circle" onclick="setShape('circle')">Circular</button>
     </div>
@@ -597,7 +641,14 @@ Circular: AR = D / (4 x T)</div>
     </div>
 
     <div class="field">
-      <label for="scale-slider">Aperture Scale Factor</label>
+      <label for="thickness">Foil Thickness</label>
+      <div class="input-wrap">
+        <input type="number" id="thickness" min="0.05" max="0.50" step="0.01" placeholder="0.12" oninput="calculate()">
+        <span class="input-unit">mm</span>
+      </div>
+
+    </div>
+  <div class="paste-pair"><div class="field"><label for="scale-slider">Aperture Scale Factor</label>
       <div class="scale-row">
         <input type="range" id="scale-slider" min="70" max="120" step="1" value="100" oninput="syncScale('slider')">
         <span class="scale-val-display neutral" id="scale-display">0%</span>
@@ -606,28 +657,18 @@ Circular: AR = D / (4 x T)</div>
         <input type="number" id="scale-input" min="70" max="120" step="1" value="100" oninput="syncScale('input')">
         <span class="input-unit">%</span>
       </div>
-      <div class="scaled-dims" id="scaled-dims-box"></div>
-      <div class="field-note">Enter the PCB pad dimensions above. The scale factor converts them to the actual aperture cut in the stencil. 100% = 1:1 (recommended for lead-free per IPC-7525A). Fine-pitch components typically use 80-90%. BGAs usually stay at 100%.</div>
-    </div>
-  </div>
 
-  <div class="panel">
-    <div class="panel-label">Transfer Efficiency</div>
-    <div class="field">
-      <label for="te-slider">Transfer Efficiency (TE)</label>
+
+    </div>
+  <div class="field"><label for="te-slider">Transfer Efficiency (TE)</label>
       <div class="te-row">
         <input type="range" id="te-slider" min="40" max="130" value="90" step="1" oninput="syncTE(this.value)">
         <span class="te-value" id="te-display">90%</span>
       </div>
       <input type="number" id="te-input" class="te-number-input" min="40" max="130" step="1" value="90" oninput="syncTEInput(this.value)" placeholder="90">
-      <div class="field-note">Typical range: 85-100% for AR &ge; 0.66. Below 0.66 AR, TE drops toward 60-80% and becomes inconsistent. IPC allows 50-150% (40-140% for fine features). Use your SPI average if available.</div>
-    </div>
-  </div>
 
-  <div class="panel">
-    <div class="panel-label">Paste Properties</div>
-    <div class="field">
-      <label for="mcv">Metal Content by Volume (MCV)</label>
+    </div>
+  </div><div class="scaled-dims" id="scaled-dims-box"></div><div class="field"><label for="mcv">Metal Content by Volume (MCV)</label>
       <select id="mcv" onchange="calculate()">
         <option value="0.45">45% -- low metal load / fine powder paste</option>
         <option value="0.47">47% -- typical Type 4 or 5 paste</option>
@@ -635,7 +676,7 @@ Circular: AR = D / (4 x T)</div>
         <option value="0.52">52% -- high metal load paste</option>
         <option value="0.55">55% -- very high metal load paste</option>
       </select>
-      <div class="field-note">Most standard SAC305 pastes are 88-92% metal by weight, approximately 47-52% by volume. Check your paste datasheet. IPC-HDBK-001H states 24-45% by volume for the general range; higher-load modern pastes commonly reach 50-55%.</div>
+
     </div>
     <div class="field">
       <label for="pad-count">Number of Pads (optional)</label>
@@ -643,16 +684,15 @@ Circular: AR = D / (4 x T)</div>
         <input type="number" id="pad-count" min="1" max="10000" step="1" placeholder="2" oninput="calculate()">
         <span class="input-unit">pads</span>
       </div>
-      <div class="field-note">Enter to get totals per component. Leave blank for single-pad results only.</div>
+
     </div>
-  </div>
+  <details class="paste-notes"><summary>Parameter notes</summary><p>Typical range: 0.10-0.20 mm. Verify against your stencil order confirmation.</p><p>Enter the PCB pad dimensions above. The scale factor converts them to the actual aperture cut in the stencil. 100% = 1:1 (recommended for lead-free per IPC-7525A). Fine-pitch components typically use 80-90%. BGAs usually stay at 100%.</p><p>Typical range: 85-100% for AR &ge; 0.66. Below 0.66 AR, TE drops toward 60-80% and becomes inconsistent. IPC allows 50-150% (40-140% for fine features). Use your SPI average if available.</p><p>Most standard SAC305 pastes are 88-92% metal by weight, approximately 47-52% by volume. Check your paste datasheet. IPC-HDBK-001H states 24-45% by volume for the general range; higher-load modern pastes commonly reach 50-55%.</p><p>Enter to get totals per component. Leave blank for single-pad results only.</p></details></div><button id="paste-mobile" hidden>Paste per pad <strong></strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+<!-- RESULTS -->
 
-  <!-- RESULTS -->
-
-  <div class="panel panel-full" id="results-panel">
-    <div class="panel-label">Results</div>
+  <div class="panel" id="results-panel">
+    <div class="panel-label"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg> Results <button type="button" id="paste-print"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg> Print</button></div>
     <div class="results-empty" id="results-empty">Enter stencil thickness and aperture dimensions above to calculate.</div>
-    <div id="results-content" style="display:none">
+    <div id="results-content" style="display:none"><div class="paste-total">Paste deposit per pad<strong aria-live="polite"></strong><svg viewBox="0 0 120 90" aria-hidden="true" fill="#114044" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6 48l54-28 54 28v9L60 85 6 57z" opacity=".4"/><path d="M6 33l54-28 54 28v9L60 70 6 42z"/><path fill="#17605d" d="M6 33l54-28 54 28-54 28z"/><path d="M60 61v9"/><path class="hole" d="M37 33l23-12 23 12-23 12z"/><ellipse class="hole-round" cx="60" cy="33" rx="22" ry="12"/></svg></div>
 
       <div class="verdict-block" id="ar-verdict">
         <div class="verdict-title" id="ar-verdict-title">--</div>
@@ -704,15 +744,7 @@ Circular: AR = D / (4 x T)</div>
   <button class="print-btn" onclick="printReport()">&#9113; Print Report</button>
 </div>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-copy">
-      &copy; 2026 <a href="/">SMTCalc.com</a> -- Free tools for electronics manufacturing professionals.
-      <span class="footer-sep">|</span>
-      <a id="contact-link" href="#" onclick="showContact(); return false;">Contact the author</a>
-    </div>
-  </div>
-</footer>
+<footer id="site-footer"><div class="wrap row"><span>© 2026 SMTCalc</span><a id="contact-link" href="#contact-link">Contact the author</a><a href="https://github.com/smtcalc/smtcalc" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="#top" id="toTop">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></div></footer>
 
 <script>
 var currentShape = 'rect';

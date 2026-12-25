@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SMD Resistor Code Calculator - EIA-96 Decoder | SMTCalc</title>
@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://smtcalc.com/resistor-code-calculator/">
   <meta property="og:title" content="SMD Resistor Code Calculator - EIA-96 Decoder | SMTCalc">
   <meta property="og:description" content="Decode SMD resistor markings instantly. Supports 3-digit, 4-digit, and EIA-96 codes with reverse lookup. Free tool for SMT operators and quality inspectors.">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="../style.css">
 <style>
 
     /* MAIN LAYOUT */
@@ -470,18 +470,55 @@
       footer { padding: 2rem 1rem !important; }
     }
   </style>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
 </head>
-<body>
+<body class="tool-page" id="top" data-page="resistor-code-calculator">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bookmark" viewBox="0 0 24 24">
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</symbol><symbol id="i-moon" viewBox="0 0 24 24">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol><symbol id="i-sun" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</symbol><symbol id="i-arrow-left" viewBox="0 0 24 24">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-chevron-right" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</symbol><symbol id="i-menu" viewBox="0 0 24 24">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol><symbol id="i-arrow-up" viewBox="0 0 24 24">
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</symbol></svg>
 
-<header>
-  <a href="/" class="logo">SMT<span>Calc</span></a>
-  <div class="tool-badge">Resistor Code</div>
-</header>
+<header id="site-header"><div class="wrap bar">
+<a class="brand" href="../" aria-label="SMTCalc home"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+<rect x="7" y="7" width="26" height="26" rx="5"/><path d="M13 3v4m7-4v4m7-4v4M13 33v4m7-4v4m7-4v4M3 13h4m-4 7h4m-4 7h4m26-14h4m-4 7h4m-4 7h4M25.5 14h-9.2a3 3 0 0 0 0 6h7.4a3 3 0 1 1 0 6h-9.2" stroke-width="2.8"/></svg>SMT<b>Calc</b></a>
+<nav><a id="libraryLink" href="../#library">Tool library</a><a href="../philosophy/">Philosophy</a></nav>
+<div class="actions"><a id="savedLink" href="../#saved"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg> Saved <span id="saveCount"></span></a><span class="divider"></span><button id="theme" aria-label="Switch to dark mode"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button><button id="menu" aria-label="Toggle menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+</div></header>
 
 <div class="tool-hero">
   <div class="tool-hero-inner">
-    <div class="hero-eyebrow">Components / Passive Identification</div>
-    <h1>SMD Resistor Code Calculator</h1>
+    <div class="site-path"><a href="../#library"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg> Tool library</a><span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg> Components / Passive Identification</span></div>
+<div class="site-title"><h1>SMD Resistor Code Calculator</h1><button id="keep" class="save" aria-label="Save tool"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></button></div>
     <p>Decode surface mount resistor markings instantly. Supports 3-digit, 4-digit, and EIA-96 precision codes. Reverse lookup from resistance value to code. Built for operators, inspectors, and anyone who needs a quick verification on the line.</p>
   </div>
 </div>
@@ -721,15 +758,7 @@
 </div>
 
 <!-- FOOTER -->
-<footer>
-    <div class="footer-inner">
-    <div class="footer-copy">
-      &copy; 2026 <a href="/">SMTCalc.com</a> -- Free tools for electronics manufacturing professionals.
-      <span class="footer-sep">|</span>
-      <a id="contact-link" href="#" onclick="showContact(); return false;">Contact the author</a>
-    </div>
-  </div>
-</footer>
+<footer id="site-footer"><div class="wrap row"><span>© 2026 SMTCalc</span><a id="contact-link" href="#contact-link">Contact the author</a><a href="https://github.com/smtcalc/smtcalc" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a><a href="#top" id="toTop">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a></div></footer>
 
 <script>
 // ============================================================
